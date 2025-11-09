@@ -1,0 +1,48 @@
+// Implemente a classe Conta
+class Conta {
+    constructor() {
+        this.valores = [];
+    }
+
+    // 1. Implementa o método adicionarTotais()
+    adicionarTotais(valorestr) {
+        // Converte a string de entrada para um número inteiro (base 10)
+        const valorNumerico = Number.parseInt(valorestr, 10);
+        
+        // Adiciona o valor à array se for um número válido
+        if (!isNaN(valorNumerico) && valorNumerico >= 0) {
+            this.valores.push(valorNumerico);
+        }
+    }
+
+    // 2. Implementa o método obterQuantidadeDeValores()
+    obterQuantidadeDeValores() {
+        // Retorna o número de itens na array
+        return this.valores.length;
+    }
+
+    // 3. Implementa o método obterTotal()
+    obterTotal() {
+        // Usa o método reduce para somar todos os valores
+        return this.valores.reduce((soma, valor) => soma + valor, 0);
+    }
+
+    // 4. Implementa o método obterMedia()
+    obterMedia() {
+        const total = this.obterTotal();
+        const quantidade = this.obterQuantidadeDeValores();
+
+        // Evita divisão por zero
+        if (quantidade === 0) {
+            return 0;
+        }
+
+        // Calcula a média e formata para duas casas decimais
+        const media = total / quantidade;
+        return parseFloat(media.toFixed(2));
+    }
+
+}
+
+// Uso da classe
+// ... (O código DOM e uso da classe permanecem inalterados)
